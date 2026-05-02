@@ -1,0 +1,29 @@
+import os
+import shutil
+
+contador = 0
+while True:
+    opcion = int(input(""" MENU\n
+    1 - Ingresar paciente
+    2 - Ver informacion del archivo
+    3 - salir\n """))
+
+    if opcion == 1:
+        nombre = input("Ingrese su nombre")
+        apellido = input("Ingrese su apellido")
+        edad = int(input("Ingrese su edad"))
+        contador += 1
+        with open("informatica.txt", "a") as ola:
+            ola.write(f"{contador},{nombre},{apellido},{edad}\n")
+            
+    if opcion == 2:
+        with open("informatica.txt", "r") as ola:
+            contenido = ola.read()
+            if not contenido:
+                print("El archivo está vacío.")
+            else:
+                print(contenido)
+                
+    if opcion == 3:
+        print("chao amigazo")
+        break
